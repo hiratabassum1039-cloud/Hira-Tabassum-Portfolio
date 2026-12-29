@@ -1,0 +1,11 @@
+{
+  "name": "hira-tabassum-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
