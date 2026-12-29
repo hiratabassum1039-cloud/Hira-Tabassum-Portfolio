@@ -19,7 +19,7 @@ addEventListener('hashchange',show);
 // Phone mockups: add one screenshot per project, e.g. faceblur:'data:image/png;base64,...'
 const SHOTS={
   "faceblur": "assets/images/faceblur.webp",
-  "careconnect": "assets/images/careconnect.webp",
+  "careconnect": "assets/images/careconnect.png",
   "fintrack": "assets/images/fintrack.webp",
   "outfit": "assets/images/outfit.webp",
   "urdu": "assets/images/urdu.webp",
@@ -122,23 +122,34 @@ document.querySelectorAll('.q').forEach(btn=>btn.addEventListener('click',()=>{
   item.classList.toggle('open',open); btn.setAttribute('aria-expanded',open);
 }));
 
-// Email integration: set ENDPOINT to your form service URL
-const ENDPOINT='';
-const form=document.getElementById('form'), status=form.querySelector('.status');
+// Email delivery through FormSubmit (no key needed; the inbox owner activates it once)
+const ENDPOINT='https://formsubmit.co/ajax/hiratabassum1039@gmail.com';
+const form=document.getElementById('form'), status=form.querySelector('.status'), submit=form.querySelector('.send');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const data=new FormData(form);
-  if(!ENDPOINT){
-    const a=document.createElement('a');
-    a.href='mailto:hiratabassum1039@gmail.com?subject='+encodeURIComponent('Portfolio message from '+data.get('name'))+'&body='+encodeURIComponent(data.get('message')+'\n\nReply to: '+data.get('email'));
-    a.textContent='send it from your email app';
-    status.replaceChildren('Nothing has been sent: this form isn’t connected yet. You can ',a,'.');
-    return;
-  }
+  const data=Object.fromEntries(new FormData(form));
+  data._subject='Portfolio message from '+data.name;
+  submit.disabled=true; submit.textContent='Sending…'; status.textContent='';
+  const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),15000);
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'}});
-    if(!r.ok) throw 0;
-    form.reset(); status.textContent='Message sent.';
-  }catch(err){ status.textContent='Your message was not sent. Please email hiratabassum1039@gmail.com.'; }
+    const res=await fetch(ENDPOINT,{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const reply=await res.json();
+    if(!res.ok||String(reply.success)!=='true') throw new Error(reply.message);
+    form.reset(); status.textContent='Thank you. Your message has been sent.';
+  }catch(err){
+    const a=document.createElement('a'); a.href='mailto:hiratabassum1039@gmail.com'; a.textContent='email me directly';
+    status.replaceChildren('Your message was not sent. Please try again or ',a,'.');
+  }finally{ clearTimeout(timer); submit.disabled=false; submit.textContent='Send Message'; }
 });
 show();
+
+// Sticky header shade and back-to-top button
+const head=document.querySelector('header'), totop=document.querySelector('.totop');
+function onScroll(){
+  head.classList.toggle('scrolled',scrollY>8);
+  totop.classList.toggle('show',scrollY>500);
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('hashchange',onScroll);
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+onScroll();

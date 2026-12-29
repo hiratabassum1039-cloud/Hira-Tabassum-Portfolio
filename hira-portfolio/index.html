@@ -70,7 +70,7 @@ try{ if(sessionStorage.getItem('intro')) document.documentElement.classList.add(
 
     <section class="dark services">
       <div class="head"><h2>Services.</h2><span class="count">(2)</span></div>
-      <p class="label"><span class="plus"></span>How can I help</p>
+      <div class="svc-intro"><p class="label"><span class="plus"></span>How can I help</p><p class="svc-note">From first idea to working screen, shaped by careful design decisions.</p></div>
       <div class="group"><div class="item"><button class="q" aria-expanded="false" aria-controls="a1"><small>(001)</small>Android App Development<span class="plus"></span></button><div class="a" id="a1"><div><p>Android application development focused on building functional, user-friendly mobile applications. From implementing app features and navigation to working with databases and integrating application functionality.</p><ul class="tags"><li>Android Development</li><li>Kotlin</li><li>XML Layouts</li><li>Android Studio</li><li>Firebase Integration</li><li>Room Database</li><li>UI Implementation</li><li>Application Functionality</li></ul></div></div></div>
 <div class="item"><button class="q" aria-expanded="false" aria-controls="a2"><small>(002)</small>UI/UX Design<span class="plus"></span></button><div class="a" id="a2"><div><p>Designing clean, modern and user-friendly digital experiences. Focusing on intuitive interfaces, thoughtful layouts and consistent design systems to make applications easier and more enjoyable to use.</p><ul class="tags"><li>Mobile App Design</li><li>Web Design</li><li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>User Interface Design</li><li>Design Systems</li><li>Responsive Design</li></ul></div></div></div>
 </div>
@@ -90,12 +90,19 @@ try{ if(sessionStorage.getItem('intro')) document.documentElement.classList.add(
 
   <section class="page" data-view="projects" hidden>
     <h2>Projects.</h2>
+    <div class="work">
+      <h3>Selected Work.</h3>
+      <div><p class="tagline"><em>A closer look at what I build and design.</em></p>
+      <p class="muted">A collection of Android applications and UI/UX projects, each reflecting my approach to problem-solving, functionality and thoughtful user experiences.</p></div>
+    </div>
     <h3 class="group-title">App Development Projects</h3>
+    <p class="group-note">Turning ideas into functional mobile experiences.</p>
     <div class="grid apps"><article class="card" data-shot="faceblur"><h3>Face Blur App</h3><p class="cat">Android Application Development</p><p>An Android application for detecting faces and applying different blur effects.</p><a class="btn" href="https://github.com/hiratabassum1039-cloud/FaceBlur" target="_blank" rel="noopener">View on GitHub ↗</a></article>
-<article class="card" data-shot="careconnect"><h3>CareConnect</h3><p class="cat">Healthcare Application Development</p><p>A healthcare application designed to provide healthcare-related functionality.</p><a class="btn" href="https://github.com/hiratabassum1039-cloud/FaceBlur" target="_blank" rel="noopener">View on GitHub ↗</a></article>
+<article class="card" data-shot="careconnect"><h3>CareConnect</h3><p class="cat">Healthcare Application Development</p><p>A healthcare application designed to provide healthcare-related functionality.</p><a class="btn" href="https://github.com/hiratabassum1039-cloud/CareConnect" target="_blank" rel="noopener">View on GitHub ↗</a></article>
 <article class="card" data-shot="fintrack"><h3>FinTrack</h3><p class="cat">Personal Finance Management Application</p><p>An Android application designed to help users manage their finances.</p><a class="btn" href="https://github.com/hiratabassum1039-cloud/FinTrack" target="_blank" rel="noopener">View on GitHub ↗</a></article>
 </div>
     <h3 class="group-title">UI/UX Design Projects <span>WebsCare</span></h3>
+    <p class="group-note">Exploring how thoughtful design makes digital products easier to use.</p>
     <div class="grid"><article class="card" data-shot="outfit"><h3>AI Outfit Swap</h3><p class="cat">AI-Powered Mobile Application UI/UX Design</p><a class="btn" href="https://www.figma.com/design/Ruam6E6hJS3XlW16FFm21j/AI-Swap-Outfit?node-id=0-1&amp;t=Yp870qSkSyIIIp9l-1" target="_blank" rel="noopener">View on Figma ↗</a></article>
 <article class="card" data-shot="converter"><h3>Unit Converter App</h3><p class="cat">Mobile Application UI/UX Design</p><a class="btn" href="https://www.figma.com/design/nJzwD9lXqDt3A9iKnsvVPk/Unit-Converter-App?node-id=0-1&amp;t=E2B3gLc04eJumpUV-1" target="_blank" rel="noopener">View on Figma ↗</a></article>
 <article class="card" data-shot="urdu"><h3>Urdu Text to Speech App</h3><p class="cat">Mobile Application UI/UX Design</p><a class="btn" href="https://www.figma.com/design/6nzHwkmTqcX2KO6qapQR6j/Urdu-Text-to-Speech?node-id=1757-8&amp;t=tbW8YOrEfB0rf3I8-1" target="_blank" rel="noopener">View on Figma ↗</a></article>
@@ -103,26 +110,40 @@ try{ if(sessionStorage.getItem('intro')) document.documentElement.classList.add(
 </div>
   </section>
   <section class="dark contact" data-view="contact" hidden>
+    <div class="contact-aside">
+      <p class="big">Good apps start with a clear conversation.</p>
+      <p>Android development, UI/UX design, or a problem you’d like to think through.</p>
+    </div>
     <form id="form">
       <p class="logo">Hira Tabassum</p>
       <h2>Let’s connect.</h2>
+      <p class="direct">Or email me directly: <a href="mailto:hiratabassum1039@gmail.com">hiratabassum1039@gmail.com</a></p>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
       <label>Your name*<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
       <label>E-mail*<input name="email" type="email" autocomplete="email" required></label>
       <label>Message<textarea name="message"></textarea></label>
       <button class="send">Send Message</button>
       <p class="status" role="status"></p>
-      <p class="note">Your details are used only to reply to your message.</p>
+      <p class="note">Your message is delivered by email through FormSubmit and used only to reply to you.</p>
     </form>
+  </section>
+  <section class="closing">
+    <h2>Have an idea worth building?</h2>
+    <p>I’m always interested in meaningful projects, new challenges and opportunities to learn, create and contribute.</p>
   </section>
 </main>
 
 <footer>
-  <div><p class="logo">Hira Tabassum</p><a href="mailto:hiratabassum1039@gmail.com">hiratabassum1039@gmail.com</a></div>
+  <div><p class="logo">Hira Tabassum</p>
+    <p class="role">Android App Developer &amp; UI/UX Designer</p>
+    <p class="bio">Building practical mobile applications and thoughtful digital experiences with a focus on functionality, simplicity and user needs.</p>
+    <a href="mailto:hiratabassum1039@gmail.com">hiratabassum1039@gmail.com</a></div>
   <div><h3>Navigation</h3><ul><li><a href="#about">About Me</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div><h3>Social</h3><ul><li><a href="https://www.linkedin.com/in/hira-tabassum" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/hiratabassum5" target="_blank" rel="noopener">Behance</a></li></ul></div>
-  <p class="copy">© 2026 Hira Tabassum. All rights reserved.</p>
+  <div><h3>Social</h3><ul><li><a href="https://www.linkedin.com/in/hira-tabassum" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/hiratabassum5" target="_blank" rel="noopener">Behance</a></li><li><a href="https://github.com/hiratabassum1039-cloud" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+  <div class="copy"><p>© 2026 Hira Tabassum. All rights reserved.</p><p>Thoughtful design. Meaningful functionality. Better digital experiences.</p></div>
 </footer>
 
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="js/main.js"></script>
 </body>
 </html>

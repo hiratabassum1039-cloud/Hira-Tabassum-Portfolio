@@ -18,4 +18,4 @@ Static site: HTML, CSS and JavaScript. No framework, build step or packages to i
 - `assets/`: photos, app screens and the Inter font (with its licence)
 
 ## Contact form
-It does not send email yet. Put your form service URL in `ENDPOINT` in `js/main.js`.
+Messages go to hiratabassum1039@gmail.com through FormSubmit (formsubmit.co). After deploying, send one test message, then open the activation email from FormSubmit and click the link. Messages sent before activation are not delivered. No API key is stored in the code.
