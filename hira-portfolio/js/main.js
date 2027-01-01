@@ -153,3 +153,6 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('hashchange',onScroll);
 totop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 onScroll();
+
+// Opening the folder directly (file://) needs explicit index.html links
+if(location.protocol==='file:') document.querySelectorAll('a[href^="projects/"]').forEach(a=>a.href=a.getAttribute('href')+'/index.html');

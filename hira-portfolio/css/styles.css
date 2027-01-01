@@ -275,3 +275,13 @@ footer .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 .card[data-shot=careconnect] .shot img{object-fit:contain;background:#f9f6f7}
 @media (max-width:1023px){footer{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){header,.totop{transition:none}}
+
+/* About Me, case study buttons, footer polish */
+.entry-text{border-top:1px solid var(--line);padding-top:24px}.entry-text p{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.7;max-width:64ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.actions .btn{margin:0;font-size:.92rem;padding:11px 18px;border:1px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.chero.dark .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}.chero.dark .btn.ghost{background:transparent;color:var(--paper)}
+footer{min-height:0}footer ul a{display:inline-block;transition:translate .2s}footer ul a:hover{translate:4px 0}
+@media (prefers-reduced-motion:no-preference){.page:not([hidden]){animation:enter .5s ease both}}
+@keyframes enter{from{opacity:0}}
